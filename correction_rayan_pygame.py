@@ -1,4 +1,3 @@
-
 import os
 import random
 from time import sleep
@@ -49,7 +48,7 @@ class Joueur:
 		self.actual_wave = 0
 
 	def to_db_score(self):
-		return {"player_name": self.name, "waves": self.waves}
+		return {"pseudo": self.name, "vague": self.waves}
 
 
 def afficher_score(joueur):
@@ -80,7 +79,7 @@ def est_nom_valide(nom, db):
 
 
 def est_nom_unique(nom, db):
-	if db["scores"].find_one({"player_name": nom}):
+	if db["scores"].find_one({"pseudo": nom}):
 		return False
 	return True
 
@@ -128,7 +127,7 @@ def recuperer_persos_db(db):
 
 
 def create_perso_message(perso):
-	return f"{perso['name']} - ATK : {perso['attack']} - HP : {perso['hp']} - DEF : {perso['defense']}"
+	return f"{perso['Personnage']} - ATK : {perso['ATK']} - HP : {perso['PV']} - DEF : {perso['DEF']}"
 
 
 def create_persos_message(persos):
@@ -144,11 +143,11 @@ def get_perso_choice(persos):
 
 
 def recuperer_monstres_db(db):
-	return list(db["monsters"].find())
+	return list(db["ennemis"].find())
 
 
 def est_entite_en_vie(entite):
-	return entite["hp"] > 0
+	return entite["PV"] > 0
 
 
 def est_equipe_en_vie(equipe):
@@ -201,10 +200,14 @@ def choose_target_in_team(equipe):
 	return random.choice(equipe)
 
 
+def recuperer_nom(entite):
+	return entite.get("Personnage", entite.get("ennemi"))
+
+
 def infliger_degats(atk, defn):
-	degats = max(atk["attack"] - defn["defense"], 1)
-	defn["hp"] = max(defn["hp"] - degats, 0)
-	return f"{atk['name']} inflige {degats} degats a {defn['name']}"
+	degats = max(atk["ATK"] - defn["DEF"], 1)
+	defn["PV"] = max(defn["PV"] - degats, 0)
+	return f"{recuperer_nom(atk)} inflige {degats} degats a {recuperer_nom(defn)}"
 
 
 def copy_entity(entite):
@@ -254,7 +257,7 @@ def creer_titre_tour(player):
 
 
 def creer_text_equipe(equipe):
-	return "\n".join([f"{membre['name']} - HP: {membre['hp']}" for membre in equipe])
+	return "\n".join([f"{membre['Personnage']} - HP: {membre['PV']}" for membre in equipe])
 
 
 def creer_team_panel(equipe):
@@ -265,7 +268,7 @@ def creer_team_panel(equipe):
 
 
 def creer_text_monstre(monstre):
-	return f"{monstre['name']} - HP: {monstre['hp']}"
+	return f"{recuperer_nom(monstre)} - HP: {monstre['PV']}"
 
 
 def creer_monstre_panel(monstre):
@@ -429,13 +432,13 @@ def lancer_processus(choice, db):
 
 
 def get_sorted_scores(list_scores):
-	scores = sorted(list_scores, key=lambda x: x["waves"], reverse=True)
+	scores = sorted(list_scores, key=lambda x: x["vague"], reverse=True)
 	return scores
 
 
 def afficher_scores(scores):
 	for score in scores:
-		print(f"{score['player_name']} : {score['waves']}")
+		print(f"{score['pseudo']} : {score['vague']}")
 	sleep(0.5)
 
 
@@ -450,15 +453,7 @@ def get_score_db(db):
 
 def afficher_leaderboard(db):
 	scores_db = get_score_db(db)
-	scores = get_top_scores(scores_db)
-	afficher_scores(scores)
 
 
-def afficher_leaderboard_joueur(db, player):
-	scores_db = get_score_db(db)
-	scores_db.append(player)
-	scores = get_top_scores(scores_db)
-	afficher_scores(scores)
-
-
-main()
+if __name__ == "__main__":
+	main()
