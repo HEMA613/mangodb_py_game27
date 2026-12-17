@@ -391,7 +391,7 @@ client = pymongo.MongoClient(MONGO_URL)
 
 
 def connect_db():
-    db = client["jeupython"]
+    db = client["bdd"]
     return db
 
 
