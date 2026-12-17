@@ -94,7 +94,7 @@ def afficher_personnages():
 def creer_equipe():
     equipe[]:
 
-    copie_personnages = list(personnages_dispo)
+    personnages : list(personnages_dispo)
     while len(personnages_dispo) > 3:
         print("personnage restants")
         
