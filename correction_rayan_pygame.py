@@ -1,10 +1,9 @@
-import builtins
-from time import sleep
-import enum
-import pymongo
+
 import os
 import random
+from time import sleep
 
+import pymongo
 from rich.console import Console
 from rich.panel import Panel
 from rich.columns import Columns
@@ -12,8 +11,13 @@ from rich.align import Align
 
 
 TEAM_SIZE = 3
-
 TOP_SCORES_COUNT = 3
+
+console = Console()
+
+
+
+
 
 # _print = builtins.print
 
@@ -120,7 +124,7 @@ def est_equipe_complete(equipe):
 
 
 def recuperer_persos_db(db):
-	return list(db["characters"].find())
+	return list(db["personnages"].find())
 
 
 def create_perso_message(perso):
@@ -379,12 +383,16 @@ def get_menu_choice():
 	return choice
 
 
-client = pymongo.MongoClient(os.getenv("MONGO_URL"))
+# CONNEXION MONGODB
+
+MONGO_URL = os.getenv("MONGO_URL", "mongodb://localhost:27017/")
+
+client = pymongo.MongoClient(MONGO_URL)
 
 
 def connect_db():
-	db = client["game_db"]
-	return db
+    db = client["jeupython"]
+    return db
 
 
 def main():
