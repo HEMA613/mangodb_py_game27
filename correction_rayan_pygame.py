@@ -457,3 +457,16 @@ def afficher_leaderboard(db):
 
 if __name__ == "__main__":
 	main()
+
+
+# 				Equiper un personnage
+# 					Recuperer tous les equipements depuis la base de donnees (armes, potions et boucliers)
+# 						Pour chaque arme dans la bdd, l'ajouter a la liste des equipements
+# 						Pour chaque potion dans la bdd, l'ajouter a la liste des equipements
+# 						Pour chaque bouclier dans la bdd, l'ajouter a la liste des equipements
+# 					Afficher la liste des equipements disponibles
+# 					Demander un choix valide parmi la liste
+# 					Appliquer le bonus au personnage
+# 						Si c'est une arme, ajouter le bonus a l'attaque du personnage
+# 						Si c'est une potion, ajouter le bonus aux points de vie du personnage
+# 						Si c'est un bouclier, ajouter le bonus a la defense du personnage
