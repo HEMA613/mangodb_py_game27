@@ -457,3 +457,102 @@ def afficher_leaderboard(db):
 
 if __name__ == "__main__":
 	main()
+
+
+def recuperer_equipements(db):
+    equipements = []
+
+    for arme in db["armes"].find():
+        arme["type"] = "arme"
+        equipements.append(arme)
+
+    for potion in db["potions"].find():
+        potion["type"] = "potion"
+        equipements.append(potion)
+
+    for bouclier in db["boucliers"].find():
+        bouclier["type"] = "bouclier"
+        equipements.append(bouclier)
+
+    return equipements
+
+
+def create_equipement_dispo(equipement):
+    return (
+        f"{equipement['nom']} "
+        f"({equipement['type'].capitalize()} : "
+        f"+{equipement['bonus']})"
+    )
+
+
+def appliquer_bonus(personnage, equipement):
+    bonus = equipement["bonus"]
+    type_equipement = equipement["type"]
+
+    if type_equipement == "arme":
+        personnage["ATK"] += bonus
+
+    elif type_equipement == "potion":
+        personnage["PV"] += bonus
+
+    elif type_equipement == "bouclier":
+        personnage["DEF"] += bonus
+
+    print(
+        f"{personnage['Personnage']} reçoit "
+        f"+{bonus} en {type_equipement} !"
+    )
+
+
+def equiper_personnage(db, personnage):
+    equipements = recuperer_equipements(db)
+
+    if not equipements:
+        print("Aucun équipement disponible.")
+        return personnage
+
+    options = [
+        create_equipement_dispo(eq)
+        for eq in equipements
+    ]
+
+    message = (
+        f"Choisissez un équipement pour "
+        f"{personnage['Personnage']} :"
+    )
+
+    choix = get_valid_choice(message, options)
+
+    equipement_choisi = equipements[choix - 1]
+
+    appliquer_bonus(personnage, equipement_choisi)
+
+    return personnage
+
+
+def creer_equipe(db):
+    persos_db = recuperer_persos_db(db)
+
+    if len(persos_db) < TEAM_SIZE:
+        print("Il faut au moins 3 personnages dans la base.")
+        return []
+
+    equipe = []
+
+    while not est_equipe_complete(equipe):
+        persos_dispo = creer_liste_persos_dispo(
+            persos_db,
+            equipe
+        )
+
+        choix = get_perso_choice(persos_dispo)
+
+        personnage = persos_dispo[choix - 1]
+
+        personnage = equiper_personnage(db, personnage)
+
+        equipe.append(personnage)
+
+        afficher_equipe(equipe)
+
+    return equipe
