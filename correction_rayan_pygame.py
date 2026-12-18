@@ -461,97 +461,40 @@ def afficher_leaderboard(db):
 	afficher_scores(scores)
 
 
-# 				Equiper un personnage
-
-# 					Recuperer tous les equipements depuis la base de donnees (armes, potions et boucliers)
-
-# 						Pour chaque arme dans la bdd, l'ajouter a la liste des equipements
-
-# 						Pour chaque potion dans la bdd, l'ajouter a la liste des equipements
-# 						Pour chaque bouclier dans la bdd, l'ajouter a la liste des equipements
-# 					Afficher la liste des equipements disponibles
-# 					Demander un choix valide parmi la liste
-# 					Appliquer le bonus au personnage
-# 						Si c'est une arme, ajouter le bonus a l'attaque du personnage
-# 						Si c'est une potion, ajouter le bonus aux points de vie du personnage
-# 						Si c'est un bouclier, ajouter le bonus a la defense du personnage
-
-
-# Equiper un personnage
-
-def recuperer_equipements(db):
-    equipements = []
-
-    # Recuperer les armes
-    for arme in db["armes"].find():
-        arme["type"] = "arme"
-        arme["nom"] = arme["Arme"]
-        arme["bonus"] = arme["Bonus"]
-        equipements.append(arme)
-
-    # Recuperer les potions
-    for potion in db["potions"].find():
-        potion["type"] = "potion"
-        potion["nom"] = potion["Potion"]
-        potion["bonus"] = potion["Bonus"]
-        equipements.append(potion)
-
-    # Recuperer les boucliers
-    for bouclier in db["boucliers"].find():
-        bouclier["type"] = "bouclier"
-        bouclier["nom"] = bouclier["Bouclier"]
-        bouclier["bonus"] = bouclier["Bonus"]
-        equipements.append(bouclier)
-
-    return equipements
-
-
-def create_equipement_dispo(equipement):
-    return f"{equipement['nom']} ({equipement['type'].capitalize()} : +{equipement['bonus']})"
-
-
-def appliquer_bonus(personnage, equipement):
-    bonus = equipement["bonus"]
-
-    if equipement["type"] == "arme":
-        personnage["ATK"] += bonus
-
-    elif equipement["type"] == "potion":
-        personnage["PV"] += bonus
-
-    elif equipement["type"] == "bouclier":
-        personnage["DEF"] += bonus
-
-
-def equiper_personnage(db, personnage):
-    equipements = recuperer_equipements(db)
-
-    if not equipements:
-        print("Aucun equipement disponible.")
-        return personnage
-
-    options = [
-        create_equipement_dispo(eq)
-        for eq in equipements
-    ]
-
-    message = f"Choisissez un equipement pour {personnage['Personnage']} :"
-
-    choix = get_valid_choice(
-        message,
-        options,
-        error_message_choice
-    )
-
-    equipement_choisi = equipements[choix - 1]
-
-    appliquer_bonus(personnage, equipement_choisi)
-
-    print(f"{personnage['Personnage']} a ete equipe !")
-
-    return personnage
-
-
 if __name__ == "__main__":
 	main()
 
+
+#equipements et objets ;
+#choisir une cible quand on attaque ;
+#sauvegarde et reprise de partie (saves) ;
+
+# equipements et objets ;
+
+# recuperer tout les equipement de la bdd ((armes, potions et boucliers))
+
+#    creer une liste vide equipement 
+#    ajouter les arme , potion, bouclier dans equipement
+#    affichier la liste des equipement 
+#    demander a utilisateur de choisir un choix valide
+#    appliquer le bonus a l'equipe
+#
+# choisir une cible quand on attaque ;
+#    le jeu tourne en boucle;
+#    attack de personnage -> le personnage peut choisir le monstres a attacqué
+#    sinon personnage n'a choisi le monstre a attacqué
+#    demander de choisIR un monstre valide
+#    attack de monstres -> le monstre peut choisir le personnage a attacqué 
+#    return
+# 
+#
+# sauvegarde et reprise de partie (saves) ;
+#
+#    le jeu doit avoir un sauvegarde automatique
+#    le jeu doit avoir un bouton pause dans le jeu
+#    sauveagder la pause dans le jeu
+#    reprendre le jeu apres la pause "checkpoint"
+#    le jeu doit reprendre depuis le point de la pause avce les vague avce les point 
+#    
+#
+#

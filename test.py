@@ -556,3 +556,96 @@ def creer_equipe(db):
         afficher_equipe(equipe)
 
     return equipe
+
+
+
+
+# Equiper un personnage
+
+# 					Recuperer tous les equipements depuis la base de donnees (armes, potions et boucliers)
+
+# 						Pour chaque arme dans la bdd, l'ajouter a la liste des equipements
+
+# 						Pour chaque potion dans la bdd, l'ajouter a la liste des equipements
+# 						Pour chaque bouclier dans la bdd, l'ajouter a la liste des equipements
+# 					Afficher la liste des equipements disponibles
+# 					Demander un choix valide parmi la liste
+# 					Appliquer le bonus au personnage
+# 						Si c'est une arme, ajouter le bonus a l'attaque du personnage
+# 						Si c'est une potion, ajouter le bonus aux points de vie du personnage
+# 						Si c'est un bouclier, ajouter le bonus a la defense du personnage
+
+
+
+#def recuperer_equipements(db):
+    equipements = []
+
+    # Recuperer les armes
+   # for arme in db["armes"].find():
+    #    arme["type"] = "arme"
+     #   arme["nom"] = arme["Arme"]
+        arme["bonus"] = arme["Bonus"]
+      ""  equipements.append(arme)
+
+    # Recuperer les potions
+    for potion in db["potions"].find():
+        potion["type"] = "potion"
+        potion["nom"] = potion["Potion"]
+        potion["bonus"] = potion["Bonus"]
+        equipements.append(potion)
+
+    # Recuperer les boucliers
+    for bouclier in db["boucliers"].find():
+        bouclier["type"] = "bouclier"
+        bouclier["nom"] = bouclier["Bouclier"]
+        bouclier["bonus"] = bouclier["Bonus"]
+        equipements.append(bouclier)
+
+    return equipements
+
+
+def create_equipement_dispo(equipement):
+    return f"{equipement['nom']} ({equipement['type'].capitalize()} : +{equipement['bonus']})"
+
+
+def appliquer_bonus(personnage, equipement):
+    bonus = equipement["bonus"]
+
+    if equipement["type"] == "arme":
+        personnage["ATK"] += bonus
+
+    elif equipement["type"] == "potion":
+        personnage["PV"] += bonus
+
+    elif equipement["type"] == "bouclier":
+        personnage["DEF"] += bonus
+
+
+#def equiper_personnage(db, personnage):
+    equipements = recuperer_equipements(db)
+
+    if not equipements:
+        print("Aucun equipement disponible.")
+        return personnage
+
+    options = [
+        create_equipement_dispo(eq)
+        for eq in equipements
+    ]
+
+    message = f"Choisissez un equipement pour {personnage['Personnage']} :"
+
+    choix = get_valid_choice(
+        message,
+        options,
+        error_message_choice
+    )
+
+    equipement_choisi = equipements[choix - 1]
+
+    appliquer_bonus(personnage, equipement_choisi)
+
+    print(f"{personnage['Personnage']} a ete equipe !")
+
+    return personnage
+
